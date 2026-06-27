@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sticky Tasks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="corkboard">
+
+    <!-- ── Header ─────────────────────────── -->
+    <header class="board-header">
+      <div class="header-left">
+        <div class="pin" aria-hidden="true"></div>
+        <div>
+          <h1 class="board-title">Akanke Board</h1>
+          <p class="board-date" id="boardDate"></p>
+        </div>
+      </div>
+
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Switch to dark mode"
+        title="Toggle dark mode (D)"
+      >
+        <span class="theme-icon" id="themeIcon" aria-hidden="true">☀️</span>
+      </button>
+    </header>
+
+    <!-- ── Add bar ────────────────────────── -->
+    <section class="add-section" aria-label="Add a task">
+      <form class="add-form" id="addForm" novalidate>
+        <input
+          type="text"
+          id="taskInput"
+          class="task-input"
+          placeholder="What needs doing? Press Enter to add…"
+          maxlength="180"
+          autocomplete="off"
+          aria-label="New task"
+        />
+        <button type="submit" class="add-btn" aria-label="Add task">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <line x1="8" y1="1" x2="8" y2="15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="1" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          Add
+        </button>
+      </form>
+      <p class="input-error" id="inputError" role="alert" aria-live="polite"></p>
+    </section>
+
+    <!-- ── Controls ───────────────────────── -->
+    <div class="controls-row">
+      <div
+        class="filter-bar"
+        role="tablist"
+        aria-label="Filter tasks"
+        id="filterBar"
+      >
+        <button class="filter-btn active" role="tab" aria-selected="true"  data-filter="all"       title="Show all (1)">All</button>
+        <button class="filter-btn"        role="tab" aria-selected="false" data-filter="active"    title="Show active (2)">Active</button>
+        <button class="filter-btn"        role="tab" aria-selected="false" data-filter="completed" title="Show done (3)">Done</button>
+      </div>
+
+      <button class="clear-btn" id="clearBtn" disabled title="Remove all completed notes">
+        Clear done
+      </button>
+    </div>
+
+    <!-- ── Keyboard hint ─────────────────── -->
+    <div class="kbd-hint" id="kbdHint" aria-label="Keyboard shortcuts">
+      <span><kbd>Enter</kbd> add</span>
+      <span><kbd>Del</kbd> remove focused</span>
+      <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> filter</span>
+      <span><kbd>D</kbd> dark mode</span>
+    </div>
+
+    <!-- ── Notes grid ─────────────────────── -->
+    <main>
+      <ul class="notes-grid" id="noteGrid" aria-label="Task notes" aria-live="polite"></ul>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-icon" aria-hidden="true">📌</span>
+        <p>Nothing here yet.<br>Pin something above!</p>
+      </div>
+    </main>
+
+    <!-- ── Footer ─────────────────────────── -->
+    <footer class="board-footer" id="boardFooter" hidden>
+      <span id="footerCount"></span>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
